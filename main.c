@@ -6,11 +6,11 @@
 #define MAX_COURSES 40
 #define MAX_RECORDS 2000
 typedef struct {
-    char id[16], password[24], name[50], program[30];
+    char id[16], password[25], name[50], program[30];
     int semester, active;
 } Student;
 typedef struct {
-    char id[16], password[24], name[50], program[30];
+    char id[16], password[24], name[50], program[32];
 } Teacher;
 typedef struct {
     char code[12], title[40], teacherId[16];
