@@ -209,3 +209,181 @@ void saveAttendance() {
 
     fclose(f);
 }
+void addstudent(){
+    student s;
+    if (studentCount >= MAX_STUDENTS){
+        printf("student storage is full.\n");
+        return;
+    }
+    readtext("Student ID: ", s.id, sizeof(s.id));
+
+    if (findStudent(s.id) != -1) {
+        printf("Student already exists.\n");
+        return;
+    }
+
+    readText("Password: ", s.password, sizeof(s.password));
+    readText("Full Name: ", s.name, sizeof(s.name));
+    readText("Program: ", s.program, sizeof(s.program));
+
+    s.semester = readInt("Semester: ");
+
+    if (s.semester < 1 || s.semester > 12) {
+        printf("Invalid semester.\n");
+        return;
+    }
+    
+    s.active = 1;
+
+    students[studentCount++] = s;
+    saveStudents();
+
+    printf("Student added successfully!\n");
+}
+
+void viewStudents() {
+    line();
+    printf("%-12s %-22s %-12s %-8s %-10s\n",
+        "ID", "NAME", "PROGRAM", "SEMESTER", "STATUS");
+    line();
+
+    for (int i = 0; i < studentCount; i++) {
+        printf("%-12s %-22s %-12s %-8d %-10s\n",
+            students[i].id,
+            students[i].name,
+            students[i].program,
+            students[i].semester,
+            students[i].active ? "Active" : "Inactive");
+    }
+
+    if (studentCount == 0)
+        printf("No students found.\n");
+
+    line();
+}
+void addteacher(){
+    Teacher t;
+
+    if (teacherCount >= MAX_TEACHERS) {
+        printf("Teacher storage is full.\n");
+        return;
+    }
+
+    readText("Teacher ID: ", t.id, sizeof(t.id));
+
+    if (findTeacher(t.id) != -1) {
+        printf("Teacher already exists.\n");
+        return;
+    }
+
+    readText("Password: ", t.password, sizeof(t.password));
+    readText("Teacher Name: ", t.name, sizeof(t.name));
+    readText("Department: ", t.department, sizeof(t.department));
+
+    teachers[teacherCount++] = t;
+    saveTeachers();
+
+    printf("Teacher added successfully!\n");
+}
+void viewTeachers(){
+ line();
+
+    for (int i = 0; i < teacherCount; i++) {
+        printf("%s | %s | %s\n",
+            teachers[i].id,
+            teachers[i].name,
+            teachers[i].department);
+    }
+
+    if (teacherCount == 0)
+        printf("No teachers found.\n");
+
+    line();
+}
+
+void addCourse() {
+    Course c;
+
+    if (courseCount >= MAX_COURSES) {
+        printf("Course storage is full.\n");
+        return;
+    }
+
+    readText("Course Code: ", c.code, sizeof(c.code));
+
+    if (findCourse(c.code) != -1) {
+        printf("Course already exists.\n");
+        return;
+    }
+
+    readText("Course Title: ", c.title, sizeof(c.title));
+
+    c.credits = readInt("Credit Hours: ");
+
+    if (c.credits < 1 || c.credits > 6) {
+        printf("Invalid credit hours.\n");
+        return;
+    }
+
+    readText("Teacher ID: ", c.teacherId, sizeof(c.teacherId));
+
+    if (findTeacher(c.teacherId) == -1) {
+        printf("Teacher not found.\n");
+        return;
+    }
+
+    courses[courseCount++] = c;
+    saveCourses();
+
+    printf("Course added successfully!\n");
+}
+
+void viewCourses() {
+    line();
+
+    for (int i = 0; i < courseCount; i++) {
+        int ti = findTeacher(courses[i].teacherId);
+
+        printf("%s | %s | Credits: %d | Teacher: %s\n",
+            courses[i].code,
+            courses[i].title,
+            courses[i].credits,
+            ti >= 0 ? teachers[ti].name : "Unknown");
+    }
+
+    if (courseCount == 0)
+        printf("No courses found.\n");
+
+    line();
+}
+void adminMenu() {
+    int choice;
+
+    do {
+        printf("\n========== ADMIN DASHBOARD ==========\n");
+        printf("1. Add Student\n");
+        printf("2. View Students\n");
+        printf("3. Add Teacher\n");
+        printf("4. View Teachers\n");
+        printf("5. Add Course\n");
+        printf("6. View Courses\n");
+        printf("0. Logout\n");
+
+        choice = readInt("Enter choice: ");
+
+        switch (choice) {
+            case 1: addStudent(); break;
+            case 2: viewStudents(); break;
+            case 3: addTeacher(); break;
+            case 4: viewTeachers(); break;
+            case 5: addCourse(); break;
+            case 6: viewCourses(); break;
+            case 0: printf("Logging out...\n"); break;
+            default: printf("Invalid choice.\n");
+        }
+
+        if (choice != 0)
+            pauseScreen();
+
+    } while (choice != 0);
+}
