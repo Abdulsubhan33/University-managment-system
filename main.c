@@ -387,3 +387,129 @@ void adminMenu() {
 
     } while (choice != 0);
 }
+
+
+
+float gradePoint(float m) {
+    if (m >= 85) return 4.0;
+    if (m >= 80) return 3.7;
+    if (m >= 75) return 3.3;
+    if (m >= 70) return 3.0;
+    if (m >= 65) return 2.7;
+    if (m >= 60) return 2.3;
+    if (m >= 55) return 2.0;
+    if (m >= 50) return 1.7;
+    if (m >= 45) return 1.3;
+    return 0.0;
+}
+
+char letterGrade(float m) {
+    if (m >= 85) return 'A';
+    if (m >= 75) return 'B';
+    if (m >= 65) return 'C';
+    if (m >= 50) return 'D';
+    return 'F';
+}
+
+void viewResults(char *id) {
+    float totalPoints = 0;
+    int totalCredits = 0;
+
+    line();
+    printf("RESULT CARD: %s\n", id);
+    line();
+
+    printf("%-10s %-30s %-8s %-8s\n",
+        "CODE", "COURSE", "MARKS", "GRADE");
+
+    line();
+
+    for (int i = 0; i < markCount; i++) {
+        if (strcmp(marks[i].studentId, id) == 0) {
+            int ci = findCourse(marks[i].courseCode);
+
+            if (ci >= 0) {
+                printf("%-10s %-30s %-8.1f %-8c\n",
+                    courses[ci].code,
+                    courses[ci].title,
+                    marks[i].marks,
+                    letterGrade(marks[i].marks));
+
+                totalPoints += gradePoint(marks[i].marks) *
+                               courses[ci].credits;
+
+                totalCredits += courses[ci].credits;
+            }
+        }
+    }
+
+    if (totalCredits > 0) {
+        line();
+        printf("Total Credits: %d\n", totalCredits);
+        printf("GPA: %.2f / 4.00\n",
+            totalPoints / totalCredits);
+    } else {
+        printf("No results available.\n");
+    }
+
+    line();
+}
+
+void viewAttendance(char *id) {
+    line();
+
+    printf("%-12s %-12s %-12s %-12s\n",
+        "COURSE", "ATTENDED", "TOTAL", "PERCENTAGE");
+
+    line();
+
+    for (int i = 0; i < attendanceCount; i++) {
+        if (strcmp(attendance[i].studentId, id) == 0) {
+            float percentage = 0;
+
+            if (attendance[i].total > 0) {
+                percentage =
+                    (float)attendance[i].attended /
+                    attendance[i].total * 100;
+            }
+
+            printf("%-12s %-12d %-12d %.1f%%\n",
+                attendance[i].courseCode,
+                attendance[i].attended,
+                attendance[i].total,
+                percentage);
+        }
+    }
+
+    line();
+}
+
+void studentMenu(char *id) {
+    int choice;
+
+    do {
+        int si = findStudent(id);
+
+        printf("\n========== STUDENT DASHBOARD ==========\n");
+
+        if (si >= 0)
+            printf("Welcome, %s\n", students[si].name);
+
+        printf("1. View Result Card\n");
+        printf("2. View Attendance\n");
+        printf("0. Logout\n");
+
+        choice = readInt("Enter choice: ");
+
+        switch (choice) {
+            case 1: viewResults(id); break;
+            case 2: viewAttendance(id); break;
+            case 0: printf("Logging out...\n"); break;
+            default: printf("Invalid choice.\n");
+        }
+
+        if (choice != 0)
+            pauseScreen();
+
+    } while (choice != 0);
+}
