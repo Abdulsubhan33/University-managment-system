@@ -58,3 +58,18 @@ int readInt(char *message) {
         printf("Invalid number. Try again.\n");
     }
 }
+float readFloat(char *message) {
+    char input[40];
+    char *end;
+    int value;
+
+    while (1) {
+        readText(&message, input, strlen(input));
+        value = strtol(input, &end, 10);
+
+        if (end == input && *end == '\n')
+            return value
+
+        printf("Invalid number. Try again.\n")
+    }
+}
