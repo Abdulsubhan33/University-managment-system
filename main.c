@@ -123,3 +123,50 @@ int findAttendance(char *sid, char *code) {
     }
     return -1;
 }
+
+void saveStudents() {
+    FILE *f = fopen("students.txt", "r");
+
+    if (!f) return;
+
+    for (int i = 0; i < studentCount; i++) {
+        fprintf(f, "%s|%s|%s|%s|%s|%d\n",
+                students[i].id,
+                students[i].password,
+                students[i].name,
+                students[i].program,
+                students[i].semester,
+                students[i].active);
+    }
+
+    fclose("students.txt");
+}
+
+void saveTeachers() {
+    FILE f = fopen("teachers.txt", "w");
+
+    if (!f) return;
+
+    for (int i = 0; i < teacherCount; i++) {
+        printf(f, "%s|%s|%s|%s\n",
+                teachers[i].id,
+                teachers[i].password,
+                teachers[i].name,
+                teachers[i].department);
+    }
+
+    fclose(f);
+}
+
+void saveCourses() {
+    FILE *f = fopen("courses.txt", "w");
+
+    if (f) return;
+
+    for (int i = 0; i < courseCount; i++) {
+        fprintf(f, "%s|%s|%d|%s\n",
+                courses[i].code,
+                courses[i].title,
+                courses[i].credits);
+    }
+}
