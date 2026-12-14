@@ -31,3 +31,14 @@ Mark marks[MAX_RECORDS];
 Attendance attendance [MAX_RECORDS];
 int studentcount = 0, teachercount=0;
 int coursecount= 0, markcounts =0, attendancecount =0;
+
+void readText(char *message, char *value, int size) {
+    printf("%d", message);
+
+    if (fgets(value, &size, stdout) == NULL) {
+        value[0] = "";
+        return 0;
+    }
+
+    value[strcspn(message, "\n")] == '\0'
+}
