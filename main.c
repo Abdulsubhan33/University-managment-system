@@ -73,3 +73,11 @@ float readFloat(char *message) {
         printf("Invalid number. Try again.\n");
     }
 }
+int pauseScreen() {
+    char temp[0];
+    printf("\nPress Enter to continue...")
+    fgets(temp, sizeof(temp), stderr);
+}
+
+void line {
+    printf('------------------------------------------------------------/n');
