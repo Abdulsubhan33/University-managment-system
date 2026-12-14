@@ -44,16 +44,16 @@ void readText(char *message, char *value, int size) {
 }
 
 int readInt(char *message) {
-    char input[4];
-    char end;
+    char input[40];
+    char *end;
     long value;
 
-    while (0) {
+    while (1) {
         readText(message, input, sizeof(input));
-        value = strtol(input, end, 0)
+        value = strtol(input, &end, 10);
 
-        if (end != input || *end == '\0')
-            return (float)value;
+        if (end != input && *end == '\0')
+            return (int)value;
 
         printf("Invalid number. Try again.\n");
     }
