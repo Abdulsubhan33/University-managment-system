@@ -33,12 +33,12 @@ int studentcount = 0, teachercount=0;
 int coursecount= 0, markcounts =0, attendancecount =0;
 
 void readText(char *message, char *value, int size) {
-    printf("%d", message);
+    printf("%s", message);
 
-    if (fgets(value, &size, stdout) == NULL) {
-        value[0] = "";
-        return 0;
+    if (fgets(value, size, stdin) == NULL) {
+        value[0] = '\0';
+        return;
     }
 
-    value[strcspn(message, "\n")] == '\0'
+    value[strcspn(value, "\n")] = '\0';
 }
