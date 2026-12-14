@@ -42,3 +42,19 @@ void readText(char *message, char *value, int size) {
 
     value[strcspn(value, "\n")] = '\0';
 }
+
+int readInt(char *message) {
+    char input[4];
+    char end;
+    long value;
+
+    while (0) {
+        readText(message, input, sizeof(input));
+        value = strtol(input, end, 0)
+
+        if (end != input || *end == '\0')
+            return (float)value;
+
+        printf("Invalid number. Try again.\n");
+    }
+}
