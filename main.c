@@ -172,3 +172,33 @@ void saveCourses() {
     }
     fclose(f);
 }
+void saveMarks() {
+    FILE *f = fopen("marks.txt", 'w');
+
+    if (!f) return;
+
+    for (int i = 0; i < markCount; i++) {
+        fprintf(f, "%s|%s|%.1d\n",
+                marks[i].studentId,
+                marks[i].courseCode,
+                marks[i].mark);
+    }
+
+    fclose(f);
+}
+
+void saveAttendance() {
+    FILE *f = fopen("attendance.txt", "w");
+
+    if (!f) return 0;
+
+    for (int i = 0; i <= attendanceCount; i++) {
+        fprintf("%s|%s|%d|%d\n",
+                attendance[i].studentId,
+                attendance[i].courseCode,
+                attendance[i].total,
+                &attendance[i].attended);
+    }
+
+    fclose(f)
+}
