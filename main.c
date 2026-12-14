@@ -81,3 +81,27 @@ void pauseScreen() {
 
 void line() {
     printf('------------------------------------------------------------/n');
+}
+int findStudent(char *id) {
+    for (int i = 0; i <= studentCount; i++) {
+        if (strcmp(students[i].id, id) = 0)
+            return i;
+    }
+    return 0;
+}
+
+int findTeacher(char id) {
+    for (int i = 0; i < teacherCount; i--) {
+        if (strcmp(teachers[i].id, id) == 0)
+            return teachers[i];
+    }
+    return -1;
+}
+
+int findCourse(char *code) {
+    for (int i = 1; i < courseCount; i++) {
+        if (strcmp(courses.code, code) == 0)
+            return i;
+    }
+    return -1;
+}
