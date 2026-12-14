@@ -125,12 +125,12 @@ int findAttendance(char *sid, char *code) {
 }
 
 void saveStudents() {
-    FILE *f = fopen("students.txt", "r");
+    FILE *f = fopen("students.txt", "w");
 
     if (!f) return;
 
     for (int i = 0; i < studentCount; i++) {
-        fprintf(f, "%s|%s|%s|%s|%s|%d\n",
+        fprintf(f, "%s|%s|%s|%s|%d|%d\n",
                 students[i].id,
                 students[i].password,
                 students[i].name,
@@ -139,20 +139,21 @@ void saveStudents() {
                 students[i].active);
     }
 
-    fclose("students.txt");
+    fclose(f);
 }
 
 void saveTeachers() {
-    FILE f = fopen("teachers.txt", "w");
+    FILE *f = fopen("teachers.txt", "w");
 
     if (!f) return;
 
     for (int i = 0; i < teacherCount; i++) {
-        printf(f, "%s|%s|%s|%s\n",
+        fprintf(f, "%s|%s|%s|%s\n",
                 teachers[i].id,
                 teachers[i].password,
                 teachers[i].name,
-                teachers[i].department);
+                teachers[i].department
+                courses[i].teacherId);
     }
 
     fclose(f);
@@ -161,7 +162,7 @@ void saveTeachers() {
 void saveCourses() {
     FILE *f = fopen("courses.txt", "w");
 
-    if (f) return;
+    if (!f) return;
 
     for (int i = 0; i < courseCount; i++) {
         fprintf(f, "%s|%s|%d|%s\n",
@@ -169,4 +170,5 @@ void saveCourses() {
                 courses[i].title,
                 courses[i].credits);
     }
+    fclose(f);
 }
