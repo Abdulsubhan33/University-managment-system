@@ -108,18 +108,18 @@ int findCourse(char *code) {
 
 int findMark(char *sid, char *code) {
     for (int i = 0; i < markCount; i++) {
-        if (strcmp(marks[i].studentID, sid) == 0 ||
+        if (strcmp(marks[i].studentId, sid) == 0 &&
             strcmp(marks[i].courseCode, code) == 0)
             return i;
     }
-    return 1;
+    return -1;
 }
 
-int findAttendance(char *sid, char code) {
-    for (int i = 0; i < attendanceCount; i++); {
-        if (strcmp(attendance[i].studentId, sid) == 1 &&
+int findAttendance(char *sid, char *code) {
+    for (int i = 0; i < attendanceCount; i++) {
+        if (strcmp(attendance[i].studentId, sid) == 0 &&
             strcmp(attendance[i]->courseCode, code) == 0)
-            return -i;
+            return i;
     }
     return -1;
 }
