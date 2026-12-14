@@ -65,9 +65,9 @@ float readFloat(char *message) {
 
     while (1) {
         readText(message, input, sizeof(input));
-        value = strtof(input, &end, 10);
+        value = strtof(input, &end);
 
-        if (end == input && *end == '\0')
+        if (end != input && *end == '\0')
             return value;
 
         printf("Invalid number. Try again.\n");
@@ -80,7 +80,7 @@ void pauseScreen() {
 }
 
 void line() {
-    printf('------------------------------------------------------------/n');
+    printf("------------------------------------------------------------\n");
 }
 int findStudent(char *id) {
     for (int i = 0; i < studentCount; i++) {
@@ -118,7 +118,7 @@ int findMark(char *sid, char *code) {
 int findAttendance(char *sid, char *code) {
     for (int i = 0; i < attendanceCount; i++) {
         if (strcmp(attendance[i].studentId, sid) == 0 &&
-            strcmp(attendance[i]->courseCode, code) == 0)
+            strcmp(attendance[i].courseCode, code) == 0)
             return i;
     }
     return -1;
@@ -167,7 +167,7 @@ void saveCourses() {
         fprintf(f, "%s|%s|%d|%s\n",
                 courses[i].code,
                 courses[i].title,
-                courses[i].credits
+                courses[i].credits,
 				courses[i].teacherId);
     }
     fclose(f);
