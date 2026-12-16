@@ -202,17 +202,20 @@ void saveAttendance() {
 
     fclose(f);
 }
+
 void addStudent() {
-    Student s;
+    Student s = {0};
 
-    if (studentCount > MAX_STUDENTS) {
+    if (studentCount >= MAX_STUDENTS) {
         printf("Student storage is full.\n");
-        break;
-    }
-
-    readText("Student ID: ", s.id, sizeof(s.id));
-
-    if (findStudent(s.id) != 0) {
-        printf("Student already exists.\n");
         return;
     }
+    
+    readText("Student ID: ", s.id, sizeof(s.id));
+     s.id[sizeof(s.id) - 1] = '\0';
+
+if (s.id[0] == '\0') {
+    printf("Student ID cannot be empty.\n");
+    return;
+}
+
