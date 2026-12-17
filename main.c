@@ -472,3 +472,22 @@ void viewAttendance(char *id) {
             if (attendance[i].total > 0) {
                 percentage =
                     (float)attendance[i].attended /
+                    attendance[i].total * 100;
+            }
+
+            printf("%-12s %-12d %-12d %.1f%%\n",
+                attendance[i].courseCode,
+                attendance[i].attended,
+                attendance[i].total,
+                percentage);
+        }
+    }
+
+    line();
+}
+
+void studentMenu(char *id) {
+    int choice;
+
+    do {
+        int si = findStudent(id);
