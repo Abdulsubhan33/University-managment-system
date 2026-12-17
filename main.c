@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 
 
@@ -31,3 +32,393 @@ void viewResults(char *id) {
     line();
 
     printf("%-10s %-30s %-8s %-8s\n",
+=======
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAX_STUDENTS 200
+#define MAX_TEACHERS 200
+#define MAX_COURSES 200
+#define MAX_RECORDS 2000
+typedef struct{
+    char id[16], password[20], name[29], program[20];
+    int semester, active;
+} Student;
+typedef struct{
+    char id[16], password[20], name[29], department[20];
+} Teacher;
+typedef struct{
+    char code[20], title[40], TeacheraId[15];
+    int credits;
+} Course;
+typedef struct{
+    char studentid[16],coursecode[20];
+    float marks;
+} Mark;
+typedef struct{
+    char studentid[16], coursecode[12];
+    int total, attended;
+} Attendance;
+Student students[MAX_STUDENTS];
+Teacher teachers[MAX_TEACHERS];
+Course courses[MAX_COURSES];
+Mark marks[MAX_RECORDS];
+Attendance attendance [MAX_RECORDS];
+int studentcount = 0, teachercount=0;
+int coursecount= 0, markcounts =0, attendancecount =0;
+
+void readText(char *message, char *value, int size) {
+    printf("%s", message);
+
+    if (fgets(value, size, stdin) == NULL) {
+        value[0] = '\0';
+        return;
+    }
+
+    value[strcspn(value, "\n")] = '\0';
+}
+
+int readInt(char *message) {
+    char input[40];
+    char *end;
+    long value;
+
+    while (1) {
+        readText(message, input, sizeof(input));
+        value = strtol(input, &end, 10);
+
+        if (end != input && *end == '\0')
+            return (int)value;
+
+        printf("Invalid number. Try again.\n");
+    }
+}
+float readFloat(char *message) {
+    char input[40];
+    char *end;
+    float value;
+
+    while (1) {
+        readText(message, input, sizeof(input));
+        value = strtof(input, &end);
+
+        if (end != input && *end == '\0')
+            return value;
+
+        printf("Invalid number. Try again.\n");
+    }
+}
+void pauseScreen() {
+    char temp[8];
+    printf("\nPress Enter to continue...");
+    fgets(temp, sizeof(temp), stdin);
+}
+
+void line() {
+    printf("------------------------------------------------------------\n");
+}
+int findStudent(char *id) {
+    for (int i = 0; i < studentCount; i++) {
+        if (strcmp(students[i].id, id) == 0)
+            return i;
+    }
+    return -1;
+}
+
+int findTeacher(char *id) {
+    for (int i = 0; i < teacherCount; i++) {
+        if (strcmp(teachers[i].id, id) == 0)
+            return i;
+    }
+    return -1;
+}
+
+int findCourse(char *code) {
+    for (int i = 0; i < courseCount; i++) {
+        if (strcmp(courses[i].code, code) == 0)
+            return i;
+    }
+    return -1;
+}
+
+int findMark(char *sid, char *code) {
+    for (int i = 0; i < markCount; i++) {
+        if (strcmp(marks[i].studentId, sid) == 0 &&
+            strcmp(marks[i].courseCode, code) == 0)
+            return i;
+    }
+    return -1;
+}
+
+int findAttendance(char *sid, char *code) {
+    for (int i = 0; i < attendanceCount; i++) {
+        if (strcmp(attendance[i].studentId, sid) == 0 &&
+            strcmp(attendance[i].courseCode, code) == 0)
+            return i;
+    }
+    return -1;
+}
+
+void saveStudents() {
+    FILE *f = fopen("students.txt", "w");
+
+    if (!f) return;
+
+    for (int i = 0; i < studentCount; i++) {
+        fprintf(f, "%s|%s|%s|%s|%d|%d\n",
+                students[i].id,
+                students[i].password,
+                students[i].name,
+                students[i].program,
+                students[i].semester,
+                students[i].active);
+    }
+
+    fclose(f);
+}
+
+void saveTeachers() {
+    FILE *f = fopen("teachers.txt", "w");
+
+    if (!f) return;
+
+    for (int i = 0; i < teacherCount; i++) {
+        fprintf(f, "%s|%s|%s|%s\n",
+                teachers[i].id,
+                teachers[i].password,
+                teachers[i].name,
+                teachers[i].department);
+    }
+
+    fclose(f);
+}
+
+void saveCourses() {
+    FILE *f = fopen("courses.txt", "w");
+
+    if (!f) return;
+
+    for (int i = 0; i < courseCount; i++) {
+        fprintf(f, "%s|%s|%d|%s\n",
+                courses[i].code,
+                courses[i].title,
+                courses[i].credits,
+				courses[i].teacherId);
+    }
+    fclose(f);
+}
+void saveMarks() {
+    FILE *f = fopen("marks.txt", "w");
+
+    if (!f) return;
+
+    for (int i = 0; i < markCount; i++) {
+        fprintf(f, "%s|%s|%.1f\n",
+                marks[i].studentId,
+                marks[i].courseCode,
+                marks[i].marks);
+    }
+
+    fclose(f);
+}
+
+void saveAttendance() {
+    FILE *f = fopen("attendance.txt", "w");
+
+    if (!f) return;
+
+    for (int i = 0; i < attendanceCount; i++) {
+        fprintf(f,"%s|%s|%d|%d\n",
+                attendance[i].studentId,
+                attendance[i].courseCode,
+                attendance[i].total,
+                attendance[i].attended);
+    }
+
+    fclose(f);
+}
+
+void addStudent() {
+    Student s = {0};
+
+    if (studentCount >= MAX_STUDENTS) {
+        printf("Student storage is full.\n");
+        return;
+    }
+    
+    readText("Student ID: ", s.id, sizeof(s.id));
+     s.id[sizeof(s.id) - 1] = '\0';
+
+if (s.id[0] == '\0') {
+    printf("Student ID cannot be empty.\n");
+    return;
+}
+
+readText("Password: ", s.password, sizeof(s.password));
+    readText("Full Name: ", s.name, sizeof(s.name));
+    readText("Program: ", s.program, sizeof(s.program));
+
+    s.semester = readInt("Semester: ");
+
+    if (s.semester < 1 || s.semester > 12) {
+        printf("Invalid semester.\n");
+        return;
+    }
+
+    s.active = 1;
+
+    students[studentCount++] = s;
+    saveStudents();
+
+    printf("Student added successfully!\n");
+    
+    
+    void viewStudents() {
+    line();
+    printf("%-12s %-22s %-12s %-8s %-10s\n",
+        "ID", "NAME", "PROGRAM", "SEMESTER", "STATUS");
+    line();
+
+    for (int i = 0; i < studentCount; i++) {
+        printf("%-12s %-22.22s %-12s %-8d %-10s\n",
+            students[i].id,
+            students[i].name,
+            students[i].program,
+            students[i].semester,
+            students[i].active ? "Active" : "Inactive");
+    }
+    if (studentCount == 0)
+        printf("No students found.\n");
+
+    line();
+}
+
+void addTeacher() {
+    Teacher t;
+
+    if (teacherCount >= MAX_TEACHERS) {
+        printf("Teacher storage is full.\n");
+        return;
+    }
+
+    readText("Teacher ID: ", t.id, sizeof(t.id));
+
+    if (findTeacher(t.id) != -1) {
+        printf("Teacher already exists.\n");
+        return;
+    }
+
+    readText("Password: ", t.password, sizeof(t.password));
+    readText("Teacher Name: ", t.name, sizeof(t.name));
+    readText("Department: ", t.department, sizeof(t.department));
+
+    teachers[teacherCount++] = t;
+    saveTeachers();
+
+    printf("Teacher added successfully!\n");
+}
+
+void viewTeachers() {
+    line();
+
+    for (int i = 0; i < teacherCount; i++) {
+        printf("%s | %s | %s\n",
+            teachers[i].id,
+            teachers[i].name,
+            teachers[i].department);
+    }
+
+    if (teacherCount == 0)
+        printf("No teachers found.\n");
+
+    line();
+}
+
+void addCourse() {
+    Course c;
+
+    if (courseCount >= MAX_COURSES) {
+        printf("Course storage is full.\n");
+        return;
+    }
+
+    readText("Course Code: ", c.code, sizeof(c.code));
+
+    if (findCourse(c.code) != -1) {
+        printf("Course already exists.\n");
+        return;
+    }
+
+    readText("Course Title: ", c.title, sizeof(c.title));
+
+    c.credits = readInt("Credit Hours: ");
+
+    if (c.credits < 1 || c.credits > 6) {
+        printf("Invalid credit hours.\n");
+        return;
+    }
+
+    readText("Teacher ID: ", c.teacherId, sizeof(c.teacherId));
+
+    if (findTeacher(c.teacherId) == -1) {
+        printf("Teacher not found.\n");
+        return;
+    }
+
+    courses[courseCount++] = c;
+    saveCourses();
+
+    printf("Course added successfully!\n");
+}
+
+void viewCourses() {
+    line();
+
+    for (int i = 0; i < courseCount; i++) {
+        int ti = findTeacher(courses[i].teacherId);
+
+        printf("%s | %s | Credits: %d | Teacher: %s\n",
+            courses[i].code,
+            courses[i].title,
+            courses[i].credits,
+            ti >= 0 ? teachers[ti].name : "Unknown");
+    }
+
+    if (courseCount == 0)
+        printf("No courses found.\n");
+
+    line();
+}
+
+void adminMenu() {
+    int choice;
+
+    do {
+        printf("\n========== ADMIN DASHBOARD ==========\n");
+        printf("1. Add Student\n");
+        printf("2. View Students\n");
+        printf("3. Add Teacher\n");
+        printf("4. View Teachers\n");
+        printf("5. Add Course\n");
+        printf("6. View Courses\n");
+        printf("0. Logout\n");
+
+        choice = readInt("Enter choice: ");
+
+        switch (choice) {
+            case 1: addStudent(); break;
+            case 2: viewStudents(); break;
+            case 3: addTeacher(); break;
+            case 4: viewTeachers(); break;
+            case 5: addCourse(); break;
+            case 6: viewCourses(); break;
+            case 0: printf("Logging out...\n"); break;
+            default: printf("Invalid choice.\n");
+        }
+
+        if (choice != 0)
+            pauseScreen();
+
+    } while (choice != 0);
+}
+>>>>>>> 747758911d811616a0a3d6200594f505abc05eb6
