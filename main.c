@@ -515,3 +515,82 @@ void studentMenu(char *id) {
 
     } while (choice != 0);
 }
+int ownsCourse(char *teacherId, char *code) {
+    int ci = findCourse(code);
+
+    return ci >= 0 &&
+        strcmp(courses[ci].teacherId, teacherId) == 0;
+}
+
+void teacherCourses(char *id) {
+    int found = 0;
+
+    line();
+
+    for (int i = 0; i < courseCount; i++) {
+        if (strcmp(courses[i].teacherId, id) == 0) {
+            printf("%s | %s | Credits: %d\n",
+                courses[i].code,
+                courses[i].title,
+                courses[i].credits);
+
+            found = 1;
+        }
+    }
+
+    if (!found)
+        printf("No courses assigned.\n");
+
+    line();
+}
+
+void enterMarks(char *teacherId) {
+    char code[12], sid[16];
+    float value;
+
+    readText("Course Code: ", code, sizeof(code));
+
+    if (!ownsCourse(teacherId, code)) {
+        printf("This course is not assigned to you.\n");
+        return;
+    }
+
+    readText("Student ID: ", sid, sizeof(sid));
+
+    if (findStudent(sid) < 0) {
+        printf("Student not found.\n");
+        return;
+    }
+
+    value = readFloat("Enter Marks (0-100): ");
+
+    if (value < 0 || value > 100) {
+        printf("Marks must be between 0 and 100.\n");
+        return;
+    }
+
+    int mi = findMark(sid, code);
+
+    if (mi >= 0) {
+        marks[mi].marks = value;
+    } else {
+        if (markCount >= MAX_RECORDS) {
+            printf("Marks storage full.\n");
+            return;
+        }
+
+        strcpy(marks[markCount].studentId, sid);
+        strcpy(marks[markCount].courseCode, code);
+        marks[markCount].marks = value;
+
+        markCount++;
+    }
+
+    saveMarks();
+
+    printf("Marks saved successfully!\n");
+}
+
+void markAttendance(char *teacherId) {
+    char code[12], sid[16];
+    int present;
