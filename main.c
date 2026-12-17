@@ -711,3 +711,70 @@ void teacherMenu(char *id) {
 
     } while (choice != 0);
 }
+
+/* ================= LOGIN SYSTEM ================= */
+
+void login() {
+    int role, index;
+    char id[16], password[24];
+
+    printf("\n========== LOGIN PORTAL ==========\n");
+    printf("1. Admin Login\n");
+    printf("2. Student Login\n");
+    printf("3. Teacher Login\n");
+    printf("0. Back\n");
+
+    role = readInt("Select Role: ");
+
+    if (role == 0)
+        return;
+
+    if (role < 1 || role > 3) {
+        printf("Invalid role.\n");
+        return;
+    }
+
+    readText("Enter ID: ", id, sizeof(id));
+    readText("Enter Password: ", password, sizeof(password));
+
+    if (role == 1) {
+        if (strcmp(id, "admin") == 0 &&
+            strcmp(password, "admin123") == 0) {
+
+            printf("\nAdmin login successful!\n");
+            adminMenu();
+
+        } else {
+            printf("\nInvalid admin credentials.\n");
+        }
+    }
+
+    else if (role == 2) {
+        index = findStudent(id);
+
+        if (index >= 0 &&
+            students[index].active &&
+            strcmp(students[index].password, password) == 0) {
+
+            printf("\nStudent login successful!\n");
+            studentMenu(id);
+
+        } else {
+            printf("\nInvalid student credentials.\n");
+        }
+    }
+
+    else if (role == 3) {
+        index = findTeacher(id);
+
+        if (index >= 0 &&
+            strcmp(teachers[index].password, password) == 0) {
+
+            printf("\nTeacher login successful!\n");
+            teacherMenu(id);
+
+        } else {
+            printf("\nInvalid teacher credentials.\n");
+        }
+    }
+}
