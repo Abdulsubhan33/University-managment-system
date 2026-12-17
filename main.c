@@ -491,3 +491,27 @@ void studentMenu(char *id) {
 
     do {
         int si = findStudent(id);
+        
+        printf("\n========== STUDENT DASHBOARD ==========\n");
+
+        if (si >= 0)
+            printf("Welcome, %s\n", students[si].name);
+
+        printf("1. View Result Card\n");
+        printf("2. View Attendance\n");
+        printf("0. Logout\n");
+
+        choice = readInt("Enter choice: ");
+
+        switch (choice) {
+            case 1: viewResults(id); break;
+            case 2: viewAttendance(id); break;
+            case 0: printf("Logging out...\n"); break;
+            default: printf("Invalid choice.\n");
+        }
+
+        if (choice != 0)
+            pauseScreen();
+
+    } while (choice != 0);
+}
