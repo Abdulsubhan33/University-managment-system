@@ -591,7 +591,7 @@ void enterMarks(char *teacherId) {
     printf("Marks saved successfully!\n");
 }
 
-void markAttendance(char *teacherId) {
+   void markAttendance(char *teacherId) {
     char code[12], sid[16];
     int present;
     readText("Course Code: ", code, sizeof(code));
@@ -654,3 +654,60 @@ void teacherViewStudent(char *teacherId) {
         printf("Student not found.\n");
         return;
     }
+
+    
+    line();
+    printf("Student: %s\n", students[si].name);
+    line();
+
+    for (int i = 0; i < markCount; i++) {
+        if (strcmp(marks[i].studentId, sid) == 0) {
+            int ci = findCourse(marks[i].courseCode);
+
+            if (ci >= 0 &&
+                strcmp(courses[ci].teacherId, teacherId) == 0) {
+
+                printf("%s | %s | %.1f | Grade %c\n",
+                    courses[ci].code,
+                    courses[ci].title,
+                    marks[i].marks,
+                    letterGrade(marks[i].marks));
+
+                found = 1;
+            }
+        }
+    }
+
+    if (!found)
+        printf("No results in your courses.\n");
+
+    line();
+}
+
+void teacherMenu(char *id) {
+    int choice;
+
+    do {
+        printf("\n========== TEACHER DASHBOARD ==========\n");
+        printf("1. View My Courses\n");
+        printf("2. Enter Student Marks\n");
+        printf("3. Mark Attendance\n");
+        printf("4. View Student Results\n");
+        printf("0. Logout\n");
+
+        choice = readInt("Enter choice: ");
+
+        switch (choice) {
+            case 1: teacherCourses(id); break;
+            case 2: enterMarks(id); break;
+            case 3: markAttendance(id); break;
+            case 4: teacherViewStudent(id); break;
+            case 0: printf("Logging out...\n"); break;
+            default: printf("Invalid choice.\n");
+        }
+
+        if (choice != 0)
+            pauseScreen();
+
+    } while (choice != 0);
+}
