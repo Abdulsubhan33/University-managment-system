@@ -1,0 +1,3 @@
+TCH001|1234|Dr. Imran|Computer Science
+TCH1004|1234|ALI|BBA
+TCH01|1234|Sara|BsAI
