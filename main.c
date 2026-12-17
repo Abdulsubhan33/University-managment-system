@@ -778,3 +778,137 @@ void login() {
         }
     }
 }
+void seedData(){
+    FILE *f;
+    f = fopen("students.txt", "r");
+    if(!f){
+       if (f) {
+            fprintf(f, "STU001|1234|Ali Khan|BSCS|1|1\n");
+            fprintf(f, "STU002|1234|Sara Ahmed|BSCS|1|1\n");
+            fclose(f);
+        }
+    } else fclose(f);
+    f = fopen("teachers.txt", "r");
+    if (!f) {
+        f = fopen("teachers.txt", "w");
+        if (f) {
+            fprintf(f, "TCH001|1234|Dr. Imran|Computer Science\n");
+            fclose(f);
+        }
+    } else fclose(f);
+    f = fopen("course.txt", "r");
+    if (!f) {
+        f = fopen("course.txt", "w");
+        if (f) {
+            fprintf(f, "CS101|Programming Fundamental|3|TCH1001\n");
+            fprintf(f, "MA101|Marketing Analytics|3|TCH1002\n");
+            fclose(f);
+        }
+    } else fclose(f);
+    f = fopen("marks.txt", "r");
+    if (!f) {
+        f = fopen("marks.txt", "w");
+        if (f) {
+            fprintf(f, "STU001|CS101|78.5\n");
+            fprintf(f, "STU001|MA101|65.0\n");
+            fclose(f);
+        }
+    } else fclose(f);
+    f = fopen("attendance.txt", "r");
+    if(!f){
+        f = fopen("attendance.txt", "w");
+        if (f){
+            fprintf(f, "STU1001|CS101|20|18\n");
+            fprintf(f, "STU001|MA101|15|11\n");
+            fclose(f);
+        }
+    }else fclose(f);
+}
+void loadData(){
+    FILE *f;
+    char row[3000];
+    f = fopen("students.txt","r");
+    if (f){
+        while(fgets(row, sizeof(row),f)&& studentcount < MAX_STUDENTS){
+            Student s;
+            if (sscanf(row,"%15[^|]|%23[^|]|%49[^|]|%29[^|]|%d|%d", s.id, s.password, s.name, s.program, &s.semester, &s.active) ==6)
+            {
+                students[studentcount++]=s;
+            }
+        }
+        fclose(f);
+    }
+    f = fopen("teachers.txt", "r");
+    if (f){
+        while (fgets(row, sizeof(row),f)&& teachercount < MAX_TEACHERS){
+            Teacher t;
+            if (sscanf(row, "%15[^|]|%23[^|]|%49[^|]|%29[^\n]", t.id, t.password, t.name, t.department)==4){
+                teachers[teachercount++] =t;
+            }
+        }
+        fclose(f);
+    }
+    f = fopen("courses.txt", "r");
+    if (f) {
+        while (fgets(row, sizeof(row), f) &&
+               coursecount< MAX_COURSES) {
+            Course c;
+
+            if (sscanf(row, "%11[^|]|%39[^|]|%d|%15[^\n]",
+                c.code, c.title, &c.credits, c.teacherid) == 4) {
+                courses[coursecount++] = c;
+            }
+        }
+        fclose(f);
+    }
+   f = fopen("marks.txt", "r");
+    if (f) {
+        while (fgets(row, sizeof(row), f) &&
+               markCount < MAX_RECORDS) {
+            Mark m;
+
+            if (sscanf(row, "%15[^|]|%11[^|]|%f",
+                m.studentId, m.courseCode, &m.marks) == 3) {
+                marks[markCount++] = m;
+            }
+        }
+        fclose(f);
+    }
+    f = fopen("attendance.txt", "r");
+    if (f) {
+        while (fgets(row, sizeof(row), f) &&
+               attendancecount < MAX_RECORDS) {
+            Attendance a;
+
+            if (sscanf(row, "%15[^|]|%11[^|]|%d|%d",
+                a.studentid, a.coursecode,
+                &a.total, &a.attended) == 4) {
+                attendance[attendancecount++] = a;
+            }
+        }
+        fclose(f);
+    }
+    int main(){
+        int choice;
+        seedData();
+        loadData();
+        while(1){
+            printf("\n");
+            line();
+            printf("---- University Managemnet System ----- \n");
+            line();
+            printf("1. LogIn\n");
+            printf("2. Exit\n");
+            choice = readInt("Enter Choice: ");
+            if (choice == 1){
+                login();
+            }else if (choice == 2){
+                printf("Thankyou for using our system.");
+            }
+            else{
+                printf("Invalid Input.");
+            }
+        }
+        return 0;
+    }
+}
