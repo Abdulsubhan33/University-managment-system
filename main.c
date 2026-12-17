@@ -594,3 +594,63 @@ void enterMarks(char *teacherId) {
 void markAttendance(char *teacherId) {
     char code[12], sid[16];
     int present;
+    readText("Course Code: ", code, sizeof(code));
+
+    if (!ownsCourse(teacherId, code)) {
+        printf("This course is not assigned to you.\n");
+        return;
+    }
+
+    readText("Student ID: ", sid, sizeof(sid));
+
+    if (findStudent(sid) < 0) {
+        printf("Student not found.\n");
+        return;
+    }
+
+    present = readInt("Present? (1=Yes, 0=No): ");
+
+    if (present != 0 && present != 1) {
+        printf("Invalid choice.\n");
+        return;
+    }
+
+    int ai = findAttendance(sid, code);
+
+    if (ai >= 0) {
+        attendance[ai].total++;
+
+        if (present == 1)
+            attendance[ai].attended++;
+    } else {
+        if (attendanceCount >= MAX_RECORDS) {
+            printf("Attendance storage full.\n");
+            return;
+        }
+
+        strcpy(attendance[attendanceCount].studentId, sid);
+        strcpy(attendance[attendanceCount].courseCode, code);
+
+        attendance[attendanceCount].total = 1;
+        attendance[attendanceCount].attended = present;
+
+        attendanceCount++;
+    }
+
+    saveAttendance();
+
+    printf("Attendance marked successfully!\n");
+}
+
+void teacherViewStudent(char *teacherId) {
+    char sid[16];
+    int found = 0;
+
+    readText("Student ID: ", sid, sizeof(sid));
+
+    int si = findStudent(sid);
+
+    if (si < 0) {
+        printf("Student not found.\n");
+        return;
+    }
