@@ -1,38 +1,4 @@
-<<<<<<< HEAD
 
-
-
-float gradePoint(float m) {
-    if (m >= 85) return 4.0;
-    if (m >= 80) return 3.7;
-    if (m >= 75) return 3.3;
-    if (m >= 70) return 3.0;
-    if (m >= 65) return 2.7;
-    if (m >= 60) return 2.3;
-    if (m >= 55) return 2.0;
-    if (m >= 50) return 1.7;
-    if (m >= 45) return 1.3;
-    return 0.0;
-}
-
-char letterGrade(float m) {
-    if (m >= 85) return 'A';
-    if (m >= 75) return 'B';
-    if (m >= 65) return 'C';
-    if (m >= 50) return 'D';
-    return 'F';
-}
-
-void viewResults(char *id) {
-    float totalPoints = 0;
-    int totalCredits = 0;
-
-    line();
-    printf("RESULT CARD: %s\n", id);
-    line();
-
-    printf("%-10s %-30s %-8s %-8s\n",
-=======
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -421,4 +387,58 @@ void adminMenu() {
 
     } while (choice != 0);
 }
->>>>>>> 747758911d811616a0a3d6200594f505abc05eb6
+
+
+
+float gradePoint(float m) {
+    if (m >= 85) return 4.0;
+    if (m >= 80) return 3.7;
+    if (m >= 75) return 3.3;
+    if (m >= 70) return 3.0;
+    if (m >= 65) return 2.7;
+    if (m >= 60) return 2.3;
+    if (m >= 55) return 2.0;
+    if (m >= 50) return 1.7;
+    if (m >= 45) return 1.3;
+    return 0.0;
+}
+
+char letterGrade(float m) {
+    if (m >= 85) return 'A';
+    if (m >= 75) return 'B';
+    if (m >= 65) return 'C';
+    if (m >= 50) return 'D';
+    return 'F';
+}
+
+void viewResults(char *id) {
+    float totalPoints = 0;
+    int totalCredits = 0;
+
+    line();
+    printf("RESULT CARD: %s\n", id);
+    line();
+
+    printf("%-10s %-30s %-8s %-8s\n",
+        "CODE", "COURSE", "MARKS", "GRADE");
+
+    line();
+
+    for (int i = 0; i < markCount; i++) {
+        if (strcmp(marks[i].studentId, id) == 0) {
+            int ci = findCourse(marks[i].courseCode);
+
+            if (ci >= 0) {
+                printf("%-10s %-30s %-8.1f %-8c\n",
+                    courses[ci].code,
+                    courses[ci].title,
+                    marks[i].marks,
+                    letterGrade(marks[i].marks));
+
+                totalPoints += gradePoint(marks[i].marks) *
+                               courses[ci].credits;
+
+                totalCredits += courses[ci].credits;
+            }
+        }
+    }
