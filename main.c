@@ -442,3 +442,33 @@ void viewResults(char *id) {
             }
         }
     }
+
+    
+
+        if (totalCredits > 0) {
+        line();
+        printf("Total Credits: %d\n", totalCredits);
+        printf("GPA: %.2f / 4.00\n",
+            totalPoints / totalCredits);
+    } else {
+        printf("No results available.\n");
+    }
+
+    line();
+}
+
+void viewAttendance(char *id) {
+    line();
+
+    printf("%-12s %-12s %-12s %-12s\n",
+        "COURSE", "ATTENDED", "TOTAL", "PERCENTAGE");
+
+    line();
+
+    for (int i = 0; i < attendanceCount; i++) {
+        if (strcmp(attendance[i].studentId, id) == 0) {
+            float percentage = 0;
+
+            if (attendance[i].total > 0) {
+                percentage =
+                    (float)attendance[i].attended /
